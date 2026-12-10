@@ -7,7 +7,7 @@ Kotlin/JVM library that writes numbers and currency amounts in Arabic words (ت�
 - Optional invoice phrasing: `فقط ... لا غير`
 - `BigDecimal` input with a stated rounding rule
 
-Status: 0.1.0, built locally, not published. The conventions below were chosen by a native Arabic speaker; see "Review".
+Status: early and unreleased. Not on Maven Central yet: build from source with `./gradlew publishToMavenLocal`. The conventions below were chosen by a native Arabic speaker; see "Review".
 
 ## Usage
 
