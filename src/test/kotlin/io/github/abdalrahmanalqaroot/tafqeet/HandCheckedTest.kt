@@ -82,12 +82,15 @@ class HandCheckedTest {
         assertEquals("مئة ريال سعودي واثنان", c("102", sar))
         assertEquals("مئة وثلاثة ريالات سعودية", c("103", sar))
         assertEquals("مئة وأحد عشر ريالا سعوديا", c("111", sar))
-        assertEquals("مئتا ريال سعودي", c("200", sar))
+        assertEquals("مئتان ريال سعودي", c("200", sar))
         assertEquals("ألف ريال سعودي", c("1000", sar))
         assertEquals("ألف ريال سعودي وواحد", c("1001", sar))
         assertEquals("ألفان ريال سعودي", c("2000", sar))
         assertEquals("ألفان ريال سعودي واثنان", c("2002", sar))
-        assertEquals("ألف ومئتا ريال سعودي", c("1200", sar))
+        assertEquals("ألف ومئتان ريال سعودي", c("1200", sar))
+        assertEquals("ألفان ومئتان ريال سعودي", c("2200", sar))
+        assertEquals("مليون ومئتان ريال سعودي", c("1000200", sar))
+        assertEquals("مئتين ريال سعودي", Tafqeet.convert("200", sar, TafqeetOptions(case = ArabicCase.OBLIQUE)))
         assertEquals("ثلاثة آلاف ريال سعودي", c("3000", sar))
         assertEquals("أحد عشر ألف ريال سعودي", c("11000", sar))
         assertEquals("أحد عشر ألفا وخمسة ريالات سعودية", c("11005", sar))
@@ -119,7 +122,7 @@ class HandCheckedTest {
         assertEquals("بيستان", c("0.002", Currencies.OMR))
         assertEquals("خمس بيسات", c("0.005", Currencies.OMR))
         assertEquals("ريال عماني واحد وبيسة واحدة", c("1.001", Currencies.OMR))
-        assertEquals("مئتا بيسة", c("0.200", Currencies.OMR))
+        assertEquals("مئتان بيسة", c("0.200", Currencies.OMR))
         assertEquals("خمسة جنيهات مصرية وخمسة وعشرون قرشا", c("5.25", Currencies.EGP))
         assertEquals("دولار أمريكي واحد وسنت واحد", c("1.01", Currencies.USD))
         assertEquals("عشرة دولارات أمريكية وخمسون سنتا", c("10.50", Currencies.USD))
@@ -166,7 +169,7 @@ class HandCheckedTest {
         assertEquals("ريالين سعوديين", c("2", Currencies.SAR, obl))
         assertEquals("عشرين دينارا كويتيا", c("20", Currencies.KWD, obl))
         assertEquals("ألفين ريال سعودي", c("2000", Currencies.SAR, obl))
-        assertEquals("مئتي ريال سعودي", c("200", Currencies.SAR, obl))
+        assertEquals("مئتين ريال سعودي", c("200", Currencies.SAR, obl))
         assertEquals("ريال سعودي واحد", Tafqeet.convert("1", Currencies.SAR))
         assertEquals("ريالان سعوديان", Tafqeet.convert(2L, Currencies.SAR))
         assertEquals(Currencies.KWD, Currencies.byCode("kwd"))
@@ -183,8 +186,8 @@ class HandCheckedTest {
         val jod = Currencies.JOD
         val cases = mapOf(
             "1" to "دينار أردني واحد", "2" to "ديناران أردنيان", "3" to "ثلاثة دنانير أردنية", "11" to "أحد عشر دينارا أردنيا",
-            "101" to "مئة دينار أردني وواحد", "102" to "مئة دينار أردني واثنان", "201" to "مئتا دينار أردني وواحد",
-            "202" to "مئتا دينار أردني واثنان", "1001" to "ألف دينار أردني وواحد", "1002" to "ألف دينار أردني واثنان",
+            "101" to "مئة دينار أردني وواحد", "102" to "مئة دينار أردني واثنان", "201" to "مئتان دينار أردني وواحد",
+            "202" to "مئتان دينار أردني واثنان", "1001" to "ألف دينار أردني وواحد", "1002" to "ألف دينار أردني واثنان",
             "1101" to "ألف ومئة دينار أردني وواحد", "2000" to "ألفان دينار أردني", "2001" to "ألفان دينار أردني وواحد",
             "2002" to "ألفان دينار أردني واثنان", "11000" to "أحد عشر ألف دينار أردني", "11001" to "أحد عشر ألف دينار أردني وواحد",
             "100001" to "مئة ألف دينار أردني وواحد", "1000001" to "مليون دينار أردني وواحد", "1000002" to "مليون دينار أردني واثنان",
