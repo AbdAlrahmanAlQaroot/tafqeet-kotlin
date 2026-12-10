@@ -115,7 +115,7 @@ References (chapter level; I did not verify page numbers):
 
 ## Cross-check against tafqit
 
-Not re-run after the spelling and grammar choices above (the tafqit source could not be fetched in the last session). The counts below are from the earlier run. Expected new differences: every hundred spelled `مائ` by tafqit (normalised in `oracle/gen.js` to `مئ`), 101/102-type counted-noun cases (tafqit: `مائة ودينار واحد` style or noun last; here noun then `وواحد`), and dual scales before a noun (tafqit `ألفا`, here `ألفان`). Rerun `oracle/gen.js` and `oracle/classify.py` before trusting the counts.
+Not re-run since the grammar changes. The counts below are from the run at be5551e, before 2d73f1e and 8ac87f2 (so before release 0.1.0); the tafqit source could not be fetched afterwards. Expected new differences: every hundred spelled `مائ` by tafqit (normalised in `oracle/gen.js` to `مئ`), 101/102-type counted-noun cases (tafqit: `مائة ودينار واحد` style or noun last; here noun then `وواحد`), dual scales before a noun (tafqit `ألفا`, here `ألفان`), and 200 directly before a counted noun (tafqit `مائتا دينار`, here `مئتان دينار`). Rerun `oracle/gen.js` and `oracle/classify.py` before trusting the counts.
 
 Method: 700 numbers (0-40, hand-picked edge values, random 1-13 digit values; seed fixed) x 4 plain variants (masculine/feminine x nominative/oblique) and 2 counted-noun variants (masculine دينار, feminine هللة) = 4200 comparisons against tafqit 1.60 (MIT, run with node outside this repository). tafqit's tanween diacritic and its spelling of ترليون/كوادرليون were normalised.
 
@@ -124,7 +124,7 @@ Result: 4200 compared, 348 differ, all in two categories; none are bugs in this 
 - 96 cases: tafqit drops the scale word after hundreds when a 1 or 2 of the next scale follows (102000 gives `مائة وألفان`, which reads as 2100); this library gives `مئة ألف وألفان`. tafqit documents this ambiguity and offers a `Legal` option for it
 - 252 cases, two tafqit conventions with a counted noun:
   - after a dual noun tafqit adds `اثنان` (ديناران اثنان); this library omits it
-  - tafqit writes `مائتا` for any 200 triplet when text follows, even mid-number (`مائتا وخمسة وعشرون مليونا`); this library keeps `مئتان وخمسة وعشرون` and uses `مئتا` only directly before a scale word, and `مئتان` before a noun
+  - tafqit writes `مائتا` for any 200 triplet when text follows, even mid-number (`مائتا وخمسة وعشرون مليونا`); at the time of that run this library kept `مئتان وخمسة وعشرون` and used `مئتا` only directly before a scale or noun. The 200-before-a-noun rule changed afterwards (8ac87f2: `مئتان دينار`), so this bullet is not current for that case
 
 Two disagreements found early were fixed in this library: feminine 21/31/.. now use `إحدى وعشرون` (not `واحدة وعشرون`), and the oblique construct form is `مئتي ألف`.
 
