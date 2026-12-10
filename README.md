@@ -7,7 +7,31 @@ Kotlin/JVM library that writes numbers and currency amounts in Arabic words (ت�
 - Optional invoice phrasing: `فقط ... لا غير`
 - `BigDecimal` input with a stated rounding rule
 
-Status: early and unreleased. Not on Maven Central yet: build from source with `./gradlew publishToMavenLocal`. The conventions below were chosen by a native Arabic speaker; see "Review".
+Status: early (0.1.0), the API may change. The conventions below were chosen by a native Arabic speaker; see "Review".
+
+## Installation
+
+Available on Maven Central as `io.github.abdalrahmanalqaroot:tafqeet-kotlin:0.1.0`.
+
+Gradle (Kotlin DSL):
+
+```kotlin
+dependencies {
+    implementation("io.github.abdalrahmanalqaroot:tafqeet-kotlin:0.1.0")
+}
+```
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>io.github.abdalrahmanalqaroot</groupId>
+    <artifactId>tafqeet-kotlin</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+To build from source instead, run `./gradlew publishToMavenLocal` and add `mavenLocal()` to your repositories.
 
 ## Usage
 
