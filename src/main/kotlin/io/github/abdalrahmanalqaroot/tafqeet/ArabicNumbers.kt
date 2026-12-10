@@ -64,7 +64,7 @@ public object ArabicNumbers {
             if (g == 0) continue
             val lastGroup = (0 until s).all { groups[it] == 0 }
             if (s == 0) {
-                out += belowThousand(g, gender, case, constructTail)
+                out += belowThousand(g, gender, case)
             } else {
                 out += scaled(g, SCALES[s - 1], case, constructTail && lastGroup)
             }
@@ -72,11 +72,11 @@ public object ArabicNumbers {
         return out
     }
 
-    private fun belowThousand(g: Int, gender: Gender, case: ArabicCase, construct: Boolean): List<String> {
+    private fun belowThousand(g: Int, gender: Gender, case: ArabicCase): List<String> {
         val hundreds = g / 100
         val low = g % 100
         val out = mutableListOf<String>()
-        if (hundreds > 0) out += hundredWord(hundreds, case, construct && low == 0)
+        if (hundreds > 0) out += hundredWord(hundreds, case, false)
         out += belowHundred(low, gender, case)
         return out
     }

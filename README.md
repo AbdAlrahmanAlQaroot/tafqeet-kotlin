@@ -61,7 +61,7 @@ Custom currencies: build an `ArabicCurrency(code, main, sub, decimals, adjective
 - Hundreds never change with gender; 300-900 are written joined (ثلاثمئة)
 - Thousands and above use masculine numerals (ثلاثة آلاف) whatever the counted noun
 - 2, 12, 20-90, 200 and the dual scales take `ان/ون` in the nominative and `ين` in the oblique
-- 200 directly before a noun loses its nun: مئتا دينار (oblique: مئتي); the dual scales keep it: ألفان دينار، مليونان دينار (oblique: ألفين)
+- 200 directly before a counted noun keeps its nun, like the dual scales: مئتان دينار، ألفان دينار، مليونان دينار (oblique: مئتين، ألفين، مليونين); before a scale word it is a construct and loses it: مئتا ألف، مئتا مليون (oblique: مئتي)
 - 11-99 times a scale: `أحد عشر ألفا` in a plain number, `أحد عشر ألف دينار` directly before a noun
 - `مئة ألف وألفان` (not `مئة وألفان`): the scale word is repeated so the number is unambiguous
 - Adjective follows the noun: dual `سعوديان`, 3-10 feminine singular `سعودية`, 11-99 accusative `سعوديا`
@@ -100,7 +100,7 @@ Result: 4200 compared, 348 differ, all in two categories; none are bugs in this 
 - 96 cases: tafqit drops the scale word after hundreds when a 1 or 2 of the next scale follows (102000 gives `مائة وألفان`, which reads as 2100); this library gives `مئة ألف وألفان`. tafqit documents this ambiguity and offers a `Legal` option for it
 - 252 cases, two tafqit conventions with a counted noun:
   - after a dual noun tafqit adds `اثنان` (ديناران اثنان); this library omits it
-  - tafqit writes `مائتا` for any 200 triplet when text follows, even mid-number (`مائتا وخمسة وعشرون مليونا`); this library keeps `مئتان وخمسة وعشرون` and uses `مئتا` only directly before a scale or noun
+  - tafqit writes `مائتا` for any 200 triplet when text follows, even mid-number (`مائتا وخمسة وعشرون مليونا`); this library keeps `مئتان وخمسة وعشرون` and uses `مئتا` only directly before a scale word, and `مئتان` before a noun
 
 Two disagreements found early were fixed in this library: feminine 21/31/.. now use `إحدى وعشرون` (not `واحدة وعشرون`), and the oblique construct form is `مئتي ألف`.
 
@@ -120,8 +120,10 @@ Sample for a native-speaker review (output of this version):
 | 100 | SAR | مئة ريال سعودي |
 | 101 | AED | مئة درهم إماراتي وواحد |
 | 102 | AED | مئة درهم إماراتي واثنان |
-| 200 | AED | مئتا درهم إماراتي |
-| 201 | AED | مئتا درهم إماراتي وواحد |
+| 200 | AED | مئتان درهم إماراتي |
+| 201 | AED | مئتان درهم إماراتي وواحد |
+| 1200 | SAR | ألف ومئتان ريال سعودي |
+| 200000 | SAR | مئتا ألف ريال سعودي |
 | 1250.75 | AED | ألف ومئتان وخمسون درهما إماراتيا وخمسة وسبعون فلسا |
 | 1001 | QAR | ألف ريال قطري وواحد |
 | 2000 | QAR | ألفان ريال قطري |
@@ -135,7 +137,7 @@ Sample for a native-speaker review (output of this version):
 | 123456.789 | BHD | مئة وثلاثة وعشرون ألفا وأربعمئة وستة وخمسون دينارا بحرينيا وسبعمئة وتسعة وثمانون فلسا |
 | 1.001 | OMR | ريال عماني واحد وبيسة واحدة |
 | 0.012 | OMR | اثنتا عشرة بيسة |
-| 3.200 | OMR | ثلاثة ريالات عمانية ومئتا بيسة |
+| 3.200 | OMR | ثلاثة ريالات عمانية ومئتان بيسة |
 | 0.500 | JOD | خمسون قرشا |
 | 12.34 | JOD | اثنا عشر دينارا أردنيا وأربعة وثلاثون قرشا |
 | 12.345 | JOD | اثنا عشر دينارا أردنيا وخمسة وثلاثون قرشا |
@@ -160,9 +162,10 @@ Decisions (chosen by a native Arabic speaker):
 - `ألفان ريال` for 2000 (not `ألفا ريال`); every dual scale keeps its nun before a noun (ألفان، مليونان، ملياران), and the oblique is `ألفين دينار`
 - `مئة دينار وواحد` for 101: the counted noun follows the hundreds or thousands part, then `وواحد`
 - Same rule for remainder 2: 102 `مئة دينار واثنان`, 2002 `ألفان دينار واثنان`
-- Same rule for 201 `مئتا دينار وواحد`, 1001 `ألف دينار وواحد`, 1000001 `مليون دينار وواحد`, 1101 `ألف ومئة دينار وواحد`
+- Same rule for 201 `مئتان دينار وواحد`, 1001 `ألف دينار وواحد`, 1000001 `مليون دينار وواحد`, 1101 `ألف ومئة دينار وواحد`
 - The tail word agrees with the counted noun (feminine: `مئة هللة وواحدة`, `مئة هللة واثنتان`) and is `اثنين` in the oblique
-- Remainders other than 1 and 2 are unchanged (103 `مئة وثلاثة ريالات`, 111, 1011); 200 stays `مئتا دينار`
+- Remainders other than 1 and 2 are unchanged (103 `مئة وثلاثة ريالات`, 111, 1011); 200 is `مئتان دينار` (oblique `مئتين دينار`), also 1200 `ألف ومئتان دينار` and 2200; only before a scale word does it stay a construct: 200000 `مئتا ألف`, 200000000 `مئتا مليون`
+- 101000 stays `مئة ألف وألف`
 - `أحد عشر ألف دينار` (no tanween) for 11000
 - JOD sub-unit is `قرش` (100 per dinar); the amount is rounded to 2 decimals before it is turned into words (12.345 JOD is 12.35, `وخمسة وثلاثون قرشا`), using `options.rounding`
 - `TafqeetOptions(jordanFils = true)` (or `Currencies.JOD_FILS`) uses `فلس` (1000 per dinar) with full 3-decimal precision
