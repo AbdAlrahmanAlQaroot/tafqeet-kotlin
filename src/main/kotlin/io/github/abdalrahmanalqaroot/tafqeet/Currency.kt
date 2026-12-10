@@ -40,7 +40,8 @@ public object Currencies {
     public val KWD: ArabicCurrency = ArabicCurrency("KWD", dinar, fils, 3, "كويتي")
     public val BHD: ArabicCurrency = ArabicCurrency("BHD", dinar, fils, 3, "بحريني")
     public val OMR: ArabicCurrency = ArabicCurrency("OMR", riyal, baisa, 3, "عماني")
-    public val JOD: ArabicCurrency = ArabicCurrency("JOD", dinar, fils, 3, "أردني")
+    public val JOD: ArabicCurrency = ArabicCurrency("JOD", dinar, qirsh, 2, "أردني")
+    public val JOD_FILS: ArabicCurrency = ArabicCurrency("JOD", dinar, fils, 3, "أردني")
     public val EGP: ArabicCurrency = ArabicCurrency("EGP", CurrencyUnit("جنيه", "جنيهان", "جنيهات"), qirsh, 2, "مصري")
     public val USD: ArabicCurrency = ArabicCurrency("USD", CurrencyUnit("دولار", "دولاران", "دولارات"), cent, 2, "أمريكي")
 

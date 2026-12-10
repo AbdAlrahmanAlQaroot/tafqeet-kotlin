@@ -20,7 +20,7 @@ private val UNITS_MASCULINE = arrayOf("", "واحد", "اثنان", "ثلاثة"
 private val UNITS_FEMININE = arrayOf("", "واحدة", "اثنتان", "ثلاث", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع", "عشر")
 private val TENS_STEMS = arrayOf("", "", "عشر", "ثلاث", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع")
 private val HUNDRED_STEMS = arrayOf("", "", "", "ثلاث", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع")
-private const val HUNDRED = "مائة"
+private const val HUNDRED = "مئة"
 private const val ZERO = "صفر"
 private val THOUSAND: BigInteger = BigInteger.valueOf(1000)
 private val MAX_VALUE: BigInteger = THOUSAND.pow(SCALES.size + 1).subtract(BigInteger.ONE)
@@ -83,12 +83,12 @@ public object ArabicNumbers {
 
     private fun scaled(g: Int, scale: Scale, case: ArabicCase, construct: Boolean): List<String> {
         if (g == 1) return listOf(scale.singular)
-        if (g == 2) return listOf(dualScale(scale, case, construct))
+        if (g == 2) return listOf(dualScale(scale, case))
         val hundreds = g / 100
         val low = g % 100
         if (low == 1 || low == 2) {
             val head = "${hundredWord(hundreds, case, true)} ${scale.singular}"
-            val tail = if (low == 1) scale.singular else dualScale(scale, case, construct)
+            val tail = if (low == 1) scale.singular else dualScale(scale, case)
             return listOf(head, tail)
         }
         val out = mutableListOf<String>()
@@ -104,21 +104,15 @@ public object ArabicNumbers {
         return out
     }
 
-    private fun dualScale(scale: Scale, case: ArabicCase, construct: Boolean): String {
-        val stem = scale.dual.dropLast(2)
-        return when {
-            construct -> stem + if (case == ArabicCase.OBLIQUE) "ي" else "ا"
-            case == ArabicCase.OBLIQUE -> stem + "ين"
-            else -> scale.dual
-        }
-    }
+    private fun dualScale(scale: Scale, case: ArabicCase): String =
+        if (case == ArabicCase.OBLIQUE) scale.dual.dropLast(2) + "ين" else scale.dual
 
     private fun hundredWord(hundreds: Int, case: ArabicCase, construct: Boolean): String = when (hundreds) {
         1 -> HUNDRED
         2 -> when {
-            construct -> if (case == ArabicCase.OBLIQUE) "مائتي" else "مائتا"
-            case == ArabicCase.OBLIQUE -> "مائتين"
-            else -> "مائتان"
+            construct -> if (case == ArabicCase.OBLIQUE) "مئتي" else "مئتا"
+            case == ArabicCase.OBLIQUE -> "مئتين"
+            else -> "مئتان"
         }
         else -> HUNDRED_STEMS[hundreds] + HUNDRED
     }

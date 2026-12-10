@@ -18,15 +18,15 @@ class HandCheckedTest {
             0L to "صفر", 1L to "واحد", 2L to "اثنان", 3L to "ثلاثة", 8L to "ثمانية", 10L to "عشرة",
             11L to "أحد عشر", 12L to "اثنا عشر", 13L to "ثلاثة عشر", 19L to "تسعة عشر",
             20L to "عشرون", 21L to "واحد وعشرون", 22L to "اثنان وعشرون", 35L to "خمسة وثلاثون", 99L to "تسعة وتسعون",
-            100L to "مائة", 101L to "مائة وواحد", 111L to "مائة وأحد عشر", 200L to "مائتان", 300L to "ثلاثمائة",
-            800L to "ثمانمائة", 999L to "تسعمائة وتسعة وتسعون",
+            100L to "مئة", 101L to "مئة وواحد", 111L to "مئة وأحد عشر", 200L to "مئتان", 300L to "ثلاثمئة",
+            800L to "ثمانمئة", 999L to "تسعمئة وتسعة وتسعون",
             1000L to "ألف", 1001L to "ألف وواحد", 2000L to "ألفان", 3000L to "ثلاثة آلاف", 10000L to "عشرة آلاف",
-            11000L to "أحد عشر ألفا", 12000L to "اثنا عشر ألفا", 21000L to "واحد وعشرون ألفا", 100000L to "مائة ألف",
-            200000L to "مائتا ألف", 101000L to "مائة ألف وألف", 102000L to "مائة ألف وألفان", 300000L to "ثلاثمائة ألف",
+            11000L to "أحد عشر ألفا", 12000L to "اثنا عشر ألفا", 21000L to "واحد وعشرون ألفا", 100000L to "مئة ألف",
+            200000L to "مئتا ألف", 101000L to "مئة ألف وألف", 102000L to "مئة ألف وألفان", 300000L to "ثلاثمئة ألف",
             1000000L to "مليون", 2000000L to "مليونان", 3000000L to "ثلاثة ملايين", 11000000L to "أحد عشر مليونا",
             1000000000L to "مليار", 2000000000L to "ملياران", 5000000000L to "خمسة مليارات",
             1000000000000L to "تريليون", 3000000000000L to "ثلاثة تريليونات",
-            1234567L to "مليون ومائتان وأربعة وثلاثون ألفا وخمسمائة وسبعة وستون",
+            1234567L to "مليون ومئتان وأربعة وثلاثون ألفا وخمسمئة وسبعة وستون",
         )
         cases.forEach { (n, e) -> assertEquals(e, m(n), "masculine $n") }
     }
@@ -36,8 +36,8 @@ class HandCheckedTest {
         val cases = mapOf(
             1L to "واحدة", 2L to "اثنتان", 3L to "ثلاث", 8L to "ثمان", 10L to "عشر",
             11L to "إحدى عشرة", 12L to "اثنتا عشرة", 13L to "ثلاث عشرة", 19L to "تسع عشرة",
-            21L to "إحدى وعشرون", 22L to "اثنتان وعشرون", 23L to "ثلاث وعشرون", 100L to "مائة", 200L to "مائتان",
-            3000L to "ثلاثة آلاف", 13013L to "ثلاثة عشر ألفا وثلاث عشرة", 200011L to "مائتا ألف وإحدى عشرة",
+            21L to "إحدى وعشرون", 22L to "اثنتان وعشرون", 23L to "ثلاث وعشرون", 100L to "مئة", 200L to "مئتان",
+            3000L to "ثلاثة آلاف", 13013L to "ثلاثة عشر ألفا وثلاث عشرة", 200011L to "مئتا ألف وإحدى عشرة",
         )
         cases.forEach { (n, e) -> assertEquals(e, f(n), "feminine $n") }
     }
@@ -51,10 +51,10 @@ class HandCheckedTest {
         assertEquals("اثنتي عشرة", f(12, o))
         assertEquals("عشرين", m(20, o))
         assertEquals("خمسة وثلاثين", m(35, o))
-        assertEquals("مائتين", m(200, o))
+        assertEquals("مئتين", m(200, o))
         assertEquals("ألفين", m(2000, o))
         assertEquals("مليونين", m(2000000, o))
-        assertEquals("مائتي ألف", m(200000, o))
+        assertEquals("مئتي ألف", m(200000, o))
     }
 
     @Test
@@ -62,7 +62,7 @@ class HandCheckedTest {
         assertEquals("سالب خمسة", ArabicNumbers.spell(-5L))
         assertFailsWith<IllegalArgumentException> { ArabicNumbers.spell(ArabicNumbers.maxValue.add(BigInteger.ONE)) }
         assertEquals(
-            "تسعمائة وتسعة وتسعون كوادريليونا وتسعمائة وتسعة وتسعون تريليونا وتسعمائة وتسعة وتسعون مليارا وتسعمائة وتسعة وتسعون مليونا وتسعمائة وتسعة وتسعون ألفا وتسعمائة وتسعة وتسعون",
+            "تسعمئة وتسعة وتسعون كوادريليونا وتسعمئة وتسعة وتسعون تريليونا وتسعمئة وتسعة وتسعون مليارا وتسعمئة وتسعة وتسعون مليونا وتسعمئة وتسعة وتسعون ألفا وتسعمئة وتسعة وتسعون",
             ArabicNumbers.spell(ArabicNumbers.maxValue),
         )
     }
@@ -77,24 +77,24 @@ class HandCheckedTest {
         assertEquals("عشرة ريالات سعودية", c("10", sar))
         assertEquals("أحد عشر ريالا سعوديا", c("11", sar))
         assertEquals("خمسة وعشرون ريالا سعوديا", c("25", sar))
-        assertEquals("مائة ريال سعودي", c("100", sar))
-        assertEquals("مائة وريال سعودي واحد", c("101", sar))
-        assertEquals("مائة وريالان سعوديان", c("102", sar))
-        assertEquals("مائة وثلاثة ريالات سعودية", c("103", sar))
-        assertEquals("مائة وأحد عشر ريالا سعوديا", c("111", sar))
-        assertEquals("مائتا ريال سعودي", c("200", sar))
+        assertEquals("مئة ريال سعودي", c("100", sar))
+        assertEquals("مئة ريال سعودي وواحد", c("101", sar))
+        assertEquals("مئة ريال سعودي واثنان", c("102", sar))
+        assertEquals("مئة وثلاثة ريالات سعودية", c("103", sar))
+        assertEquals("مئة وأحد عشر ريالا سعوديا", c("111", sar))
+        assertEquals("مئتا ريال سعودي", c("200", sar))
         assertEquals("ألف ريال سعودي", c("1000", sar))
-        assertEquals("ألف وريال سعودي واحد", c("1001", sar))
-        assertEquals("ألفا ريال سعودي", c("2000", sar))
-        assertEquals("ألفان وريالان سعوديان", c("2002", sar))
-        assertEquals("ألف ومائتا ريال سعودي", c("1200", sar))
+        assertEquals("ألف ريال سعودي وواحد", c("1001", sar))
+        assertEquals("ألفان ريال سعودي", c("2000", sar))
+        assertEquals("ألفان ريال سعودي واثنان", c("2002", sar))
+        assertEquals("ألف ومئتا ريال سعودي", c("1200", sar))
         assertEquals("ثلاثة آلاف ريال سعودي", c("3000", sar))
         assertEquals("أحد عشر ألف ريال سعودي", c("11000", sar))
         assertEquals("أحد عشر ألفا وخمسة ريالات سعودية", c("11005", sar))
         assertEquals("عشرون ألف ريال سعودي", c("20000", sar))
-        assertEquals("مائتا ألف ريال سعودي", c("200000", sar))
+        assertEquals("مئتا ألف ريال سعودي", c("200000", sar))
         assertEquals("مليون ريال سعودي", c("1000000", sar))
-        assertEquals("مليونا ريال سعودي", c("2000000", sar))
+        assertEquals("مليونان ريال سعودي", c("2000000", sar))
         assertEquals("ثلاثة ملايين ريال سعودي", c("3000000", sar))
         assertEquals("مليار ريال سعودي", c("1000000000", sar))
     }
@@ -110,15 +110,16 @@ class HandCheckedTest {
         assertEquals("درهم إماراتي واحد وفلس واحد", c("1.01", Currencies.AED))
         assertEquals("ثلاثة دراهم إماراتية وخمسة وسبعون فلسا", c("3.75", Currencies.AED))
         assertEquals("ريال قطري واحد ودرهم واحد", c("1.01", Currencies.QAR))
-        assertEquals("دينار كويتي واحد ومائتان وخمسون فلسا", c("1.250", Currencies.KWD))
+        assertEquals("دينار كويتي واحد ومئتان وخمسون فلسا", c("1.250", Currencies.KWD))
         assertEquals("فلس واحد", c("0.001", Currencies.KWD))
         assertEquals("فلسان", c("0.002", Currencies.BHD))
-        assertEquals("تسعمائة وتسعة وتسعون فلسا", c("0.999", Currencies.JOD))
+        assertEquals("تسعمئة وتسعة وتسعون فلسا", c("0.999", Currencies.JOD_FILS))
+        assertEquals("تسعة وتسعون قرشا", c("0.99", Currencies.JOD))
         assertEquals("بيسة واحدة", c("0.001", Currencies.OMR))
         assertEquals("بيستان", c("0.002", Currencies.OMR))
         assertEquals("خمس بيسات", c("0.005", Currencies.OMR))
         assertEquals("ريال عماني واحد وبيسة واحدة", c("1.001", Currencies.OMR))
-        assertEquals("مائتا بيسة", c("0.200", Currencies.OMR))
+        assertEquals("مئتا بيسة", c("0.200", Currencies.OMR))
         assertEquals("خمسة جنيهات مصرية وخمسة وعشرون قرشا", c("5.25", Currencies.EGP))
         assertEquals("دولار أمريكي واحد وسنت واحد", c("1.01", Currencies.USD))
         assertEquals("عشرة دولارات أمريكية وخمسون سنتا", c("10.50", Currencies.USD))
@@ -151,7 +152,7 @@ class HandCheckedTest {
     @Test
     fun invoicePhrasing() {
         val o = TafqeetOptions(invoicePhrasing = true)
-        assertEquals("فقط ألف ومائتان وخمسون ريالا سعوديا وخمس وسبعون هللة لا غير", c("1250.75", Currencies.SAR, o))
+        assertEquals("فقط ألف ومئتان وخمسون ريالا سعوديا وخمس وسبعون هللة لا غير", c("1250.75", Currencies.SAR, o))
         assertEquals("فقط صفر ريال سعودي لا غير", c("0", Currencies.SAR, o))
         assertEquals("فقط خمسة وعشرون دينارا كويتيا لا غير", c("25", Currencies.KWD, o))
     }
@@ -164,8 +165,8 @@ class HandCheckedTest {
         val obl = TafqeetOptions(case = ArabicCase.OBLIQUE)
         assertEquals("ريالين سعوديين", c("2", Currencies.SAR, obl))
         assertEquals("عشرين دينارا كويتيا", c("20", Currencies.KWD, obl))
-        assertEquals("ألفي ريال سعودي", c("2000", Currencies.SAR, obl))
-        assertEquals("مائتي ريال سعودي", c("200", Currencies.SAR, obl))
+        assertEquals("ألفين ريال سعودي", c("2000", Currencies.SAR, obl))
+        assertEquals("مئتي ريال سعودي", c("200", Currencies.SAR, obl))
         assertEquals("ريال سعودي واحد", Tafqeet.convert("1", Currencies.SAR))
         assertEquals("ريالان سعوديان", Tafqeet.convert(2L, Currencies.SAR))
         assertEquals(Currencies.KWD, Currencies.byCode("kwd"))
@@ -173,7 +174,41 @@ class HandCheckedTest {
 
     @Test
     fun decimalsPerCurrency() {
-        assertEquals(listOf(3, 3, 3, 3), listOf(Currencies.KWD, Currencies.BHD, Currencies.OMR, Currencies.JOD).map { it.decimals })
-        assertEquals(listOf(2, 2, 2, 2, 2), listOf(Currencies.SAR, Currencies.AED, Currencies.QAR, Currencies.EGP, Currencies.USD).map { it.decimals })
+        assertEquals(listOf(3, 3, 3, 3), listOf(Currencies.KWD, Currencies.BHD, Currencies.OMR, Currencies.JOD_FILS).map { it.decimals })
+        assertEquals(listOf(2, 2, 2, 2, 2, 2), listOf(Currencies.SAR, Currencies.AED, Currencies.QAR, Currencies.EGP, Currencies.USD, Currencies.JOD).map { it.decimals })
+    }
+
+    @Test
+    fun remainderOneAndTwoAfterHundredsOrThousands() {
+        val jod = Currencies.JOD
+        val cases = mapOf(
+            "1" to "دينار أردني واحد", "2" to "ديناران أردنيان", "3" to "ثلاثة دنانير أردنية", "11" to "أحد عشر دينارا أردنيا",
+            "101" to "مئة دينار أردني وواحد", "102" to "مئة دينار أردني واثنان", "201" to "مئتا دينار أردني وواحد",
+            "202" to "مئتا دينار أردني واثنان", "1001" to "ألف دينار أردني وواحد", "1002" to "ألف دينار أردني واثنان",
+            "1101" to "ألف ومئة دينار أردني وواحد", "2000" to "ألفان دينار أردني", "2001" to "ألفان دينار أردني وواحد",
+            "2002" to "ألفان دينار أردني واثنان", "11000" to "أحد عشر ألف دينار أردني", "11001" to "أحد عشر ألف دينار أردني وواحد",
+            "100001" to "مئة ألف دينار أردني وواحد", "1000001" to "مليون دينار أردني وواحد", "1000002" to "مليون دينار أردني واثنان",
+            "2000000" to "مليونان دينار أردني", "-5" to "سالب خمسة دنانير أردنية",
+        )
+        cases.forEach { (a, e) -> assertEquals(e, c(a, jod), a) }
+        assertEquals("مئة ريال سعودي وواحد", c("101", Currencies.SAR))
+        assertEquals("مئة هللة وواحدة", Tafqeet.quantity(BigInteger.valueOf(101), Currencies.SAR.sub, null, ArabicCase.NOMINATIVE))
+        assertEquals("مئة هللة واثنتان", Tafqeet.quantity(BigInteger.valueOf(102), Currencies.SAR.sub, null, ArabicCase.NOMINATIVE))
+        assertEquals("ألفين دينار وواحد", Tafqeet.quantity(BigInteger.valueOf(2001), Currencies.JOD.main, null, ArabicCase.OBLIQUE))
+        assertEquals("سالب خمسة ريالات سعودية", c("-5", Currencies.SAR))
+    }
+
+    @Test
+    fun jordanSubUnit() {
+        val fils = TafqeetOptions(jordanFils = true)
+        assertEquals("اثنا عشر دينارا أردنيا وأربعة وثلاثون قرشا", c("12.34", Currencies.JOD))
+        assertEquals("اثنا عشر دينارا أردنيا وخمسة وثلاثون قرشا", c("12.345", Currencies.JOD))
+        assertEquals("اثنا عشر دينارا أردنيا وثلاثمئة وخمسة وأربعون فلسا", c("12.345", Currencies.JOD, fils))
+        assertEquals("اثنا عشر دينارا أردنيا وثلاثمئة وأربعون فلسا", c("12.34", Currencies.JOD, fils))
+        assertEquals("خمسون قرشا", c("0.5", Currencies.JOD))
+        assertEquals("خمسمئة فلس", c("0.5", Currencies.JOD, fils))
+        assertEquals("خمسمئة فلس", c("0.5", Currencies.KWD))
+        assertEquals("خمسة ريالات سعودية", c("5", Currencies.SAR, fils))
+        assertEquals("دينار أردني واحد", c("0.999", Currencies.JOD))
     }
 }

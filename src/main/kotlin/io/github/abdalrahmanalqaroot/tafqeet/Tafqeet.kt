@@ -10,6 +10,7 @@ public class TafqeetOptions(
     public val case: ArabicCase = ArabicCase.NOMINATIVE,
     public val includeAdjective: Boolean = true,
     public val negativePrefix: String = "سالب",
+    public val jordanFils: Boolean = false,
     public val invoicePrefix: String = "فقط",
     public val invoiceSuffix: String = "لا غير",
 )
@@ -17,7 +18,8 @@ public class TafqeetOptions(
 public object Tafqeet {
     private val HUNDRED: BigInteger = BigInteger.valueOf(100)
 
-    public fun convert(amount: BigDecimal, currency: ArabicCurrency, options: TafqeetOptions = TafqeetOptions()): String {
+    public fun convert(amount: BigDecimal, requested: ArabicCurrency, options: TafqeetOptions = TafqeetOptions()): String {
+        val currency = if (options.jordanFils && requested.code == "JOD") Currencies.JOD_FILS else requested
         val rounded = amount.setScale(currency.decimals, options.rounding)
         val unscaled = rounded.abs().unscaledValue()
         val (main, sub) = unscaled.divideAndRemainder(BigInteger.TEN.pow(currency.decimals))
@@ -51,8 +53,8 @@ public object Tafqeet {
         }
         val low = n.mod(HUNDRED).toInt()
         if (low == 1 || low == 2) {
-            val head = ArabicNumbers.join(ArabicNumbers.clauses(n - BigInteger.valueOf(low.toLong()), Gender.MASCULINE, case, false))
-            return head + " و" + quantity(BigInteger.valueOf(low.toLong()), unit, adjective, case)
+            val head = quantity(n - BigInteger.valueOf(low.toLong()), unit, adjective, case)
+            return head + " و" + ArabicNumbers.spell(low.toLong(), unit.gender, case)
         }
         val numeral = ArabicNumbers.join(ArabicNumbers.clauses(n, unit.gender, case, true))
         val noun: String
