@@ -1,6 +1,11 @@
 # tafqeet-kotlin
 
-Kotlin/JVM library that writes numbers and currency amounts in Arabic words (تفقيط) with correct grammar. No runtime dependencies.
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.abdalrahmanalqaroot/tafqeet-kotlin)](https://central.sonatype.com/artifact/io.github.abdalrahmanalqaroot/tafqeet-kotlin)
+
+Kotlin/JVM library that writes numbers and currency amounts in Arabic words (تفقيط) with correct grammar. For invoice and receipt code that must print an amount in words (SAR, AED, QAR, KWD, BHD, OMR, JOD, EGP, USD). No runtime dependencies.
+
+    implementation("io.github.abdalrahmanalqaroot:tafqeet-kotlin:0.1.0")
+
 
 - Gender agreement with the counted noun, dual forms, inverse agreement for 3-10, 11-99 forms, hundreds, thousands to quadrillions, zero, negatives
 - Currency mode for SAR, AED, QAR, KWD, BHD, OMR, JOD, EGP, USD with main and sub units, 2-decimal and 3-decimal (1000 fils/baisa) split; JOD defaults to 2-decimal qirsh with an optional fils mode
