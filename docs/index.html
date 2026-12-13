@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic Number to Words (Tafqeet) Library for Kotlin and JVM - tafqeet-kotlin</title>
+<meta name="description" content="Kotlin/JVM library that writes numbers and currency amounts in Arabic words (تفقيط) with correct grammar, for SAR, AED, QAR, KWD and more.">
+<link rel="canonical" href="https://abdalrahmanalqaroot.github.io/tafqeet-kotlin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arabic Number to Words (Tafqeet) Library for Kotlin and JVM - tafqeet-kotlin">
+<meta property="og:description" content="Kotlin/JVM library that writes numbers and currency amounts in Arabic words (تفقيط) with correct grammar, for SAR, AED, QAR, KWD and more.">
+<meta property="og:url" content="https://abdalrahmanalqaroot.github.io/tafqeet-kotlin/">
+<meta property="og:site_name" content="tafqeet-kotlin">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "tafqeet-kotlin",
+  "description": "Kotlin/JVM library that writes numbers and currency amounts in Arabic words (تفقيط) with correct grammar, for SAR, AED, QAR, KWD and more.",
+  "codeRepository": "https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin",
+  "programmingLanguage": "Kotlin",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "author": {
+    "@type": "Person",
+    "name": "Abd Alrahman Qaroot"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I write a SAR amount in Arabic words in Kotlin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call Tafqeet.convert(BigDecimal(\"1250.75\"), Currencies.SAR), which returns ألف ومئتان وخمسون ريالا سعوديا وخمس وسبعون هللة. See \"Usage\"."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert AED, KWD or other currency amounts to Arabic words (تفقيط) on the JVM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pass the matching constant from Currencies. SAR, AED, QAR, KWD, BHD, OMR, JOD, EGP and USD are built in, and KWD, BHD and OMR use 3 decimals (1000 fils/baisa)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a Kotlin/Java library for printing invoice amounts in Arabic words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This library does that, with the optional فقط ... لا غير phrasing via TafqeetOptions(invoicePhrasing = true). It is Kotlin/JVM with no runtime dependencies, and it is early (0.1.0), so the API may change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pass a Double?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, there is no Double overload on purpose. Pass BigDecimal, String or Long; see \"Rounding\" for the rounding rule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this compare to tafqit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "tafqit is a JavaScript library; this one is Kotlin/JVM. \"Cross-check against tafqit\" lists the known differences and its caveats, and the conventions here were chosen by a native Arabic speaker (see \"Review\")."
+      }
+    }
+  ]
+}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mut:#555;--code:#f3f4f6;--link:#0b5fc5;--bd:#d8dbe0}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e6e8eb;--mut:#a0a6ae;--code:#1f2329;--link:#6cb0ff;--bd:#2d3239}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1rem}
+a{color:var(--link)}
+code,pre{background:var(--code);border-radius:4px;font-family:ui-monospace,monospace}
+code{padding:.1em .3em}
+pre{padding:1rem;overflow-x:auto}
+pre code{padding:0}
+h2{margin-top:2rem;border-bottom:1px solid var(--bd);padding-bottom:.2rem}
+.mut{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>tafqeet-kotlin: Arabic number to words (tafqeet) for Kotlin and JVM</h1>
+<p>Kotlin/JVM library that writes numbers and currency amounts in Arabic words (تفقيط) with correct grammar. For invoice and receipt code that must print an amount in words (SAR, AED, QAR, KWD, BHD, OMR, JOD, EGP, USD). No runtime dependencies. Unofficial: status is early (0.1.0), the API may change, and the conventions were chosen by a native Arabic speaker rather than validated against an official standard.</p>
+<p class="mut" lang="ar" dir="rtl">تفقيط كتابة المبلغ بالحروف</p>
+<p><a href="https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin">GitHub repository</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin">Package page</a></p>
+<h2>Install</h2>
+<p>Available on Maven Central as <code>io.github.abdalrahmanalqaroot:tafqeet-kotlin:0.1.0</code>.</p>
+<pre><code>dependencies {
+    implementation("io.github.abdalrahmanalqaroot:tafqeet-kotlin:0.1.0")
+}</code></pre>
+<h2>Usage</h2>
+<pre><code>import io.github.abdalrahmanalqaroot.tafqeet.*
+import java.math.BigDecimal
+
+Tafqeet.convert(BigDecimal("1250.75"), Currencies.SAR)</code></pre>
+<p>Returns <code>ألف ومئتان وخمسون ريالا سعوديا وخمس وسبعون هللة</code>.</p>
+<h2>FAQ</h2>
+<h3>How do I write a SAR amount in Arabic words in Kotlin?</h3>
+<p>Call <code>Tafqeet.convert(BigDecimal(&quot;1250.75&quot;), Currencies.SAR)</code>, which returns <code>ألف ومئتان وخمسون ريالا سعوديا وخمس وسبعون هللة</code>. See "Usage".</p>
+<h3>How do I convert AED, KWD or other currency amounts to Arabic words (تفقيط) on the JVM?</h3>
+<p>Pass the matching constant from <code>Currencies</code>. SAR, AED, QAR, KWD, BHD, OMR, JOD, EGP and USD are built in, and KWD, BHD and OMR use 3 decimals (1000 fils/baisa).</p>
+<h3>Is there a Kotlin/Java library for printing invoice amounts in Arabic words?</h3>
+<p>This library does that, with the optional <code>فقط ... لا غير</code> phrasing via <code>TafqeetOptions(invoicePhrasing = true)</code>. It is Kotlin/JVM with no runtime dependencies, and it is early (0.1.0), so the API may change.</p>
+<h3>Can I pass a Double?</h3>
+<p>No, there is no <code>Double</code> overload on purpose. Pass <code>BigDecimal</code>, <code>String</code> or <code>Long</code>; see "Rounding" for the rounding rule.</p>
+<h3>How does this compare to tafqit?</h3>
+<p>tafqit is a JavaScript library; this one is Kotlin/JVM. "Cross-check against tafqit" lists the known differences and its caveats, and the conventions here were chosen by a native Arabic speaker (see "Review").</p>
+<h2>License</h2>
+<p>Apache-2.0</p>
+</main>
+</body>
+</html>
