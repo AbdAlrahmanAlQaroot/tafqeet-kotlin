@@ -206,6 +206,23 @@ Decisions (chosen by a native Arabic speaker):
 
 JDK 21 toolchain (resolved by foojay), Gradle 8.14.3 wrapper, Kotlin 2.2.21.
 
+## FAQ
+
+**How do I write a SAR amount in Arabic words in Kotlin?**
+Call `Tafqeet.convert(BigDecimal("1250.75"), Currencies.SAR)`, which returns `ألف ومئتان وخمسون ريالا سعوديا وخمس وسبعون هللة`. See "Usage".
+
+**How do I convert AED, KWD or other currency amounts to Arabic words (تفقيط) on the JVM?**
+Pass the matching constant from `Currencies`. SAR, AED, QAR, KWD, BHD, OMR, JOD, EGP and USD are built in, and KWD, BHD and OMR use 3 decimals (1000 fils/baisa).
+
+**Is there a Kotlin/Java library for printing invoice amounts in Arabic words?**
+This library does that, with the optional `فقط ... لا غير` phrasing via `TafqeetOptions(invoicePhrasing = true)`. It is Kotlin/JVM with no runtime dependencies, and it is early (0.1.0), so the API may change.
+
+**Can I pass a Double?**
+No, there is no `Double` overload on purpose. Pass `BigDecimal`, `String` or `Long`; see "Rounding" for the rounding rule.
+
+**How does this compare to tafqit?**
+tafqit is a JavaScript library; this one is Kotlin/JVM. "Cross-check against tafqit" lists the known differences and its caveats, and the conventions here were chosen by a native Arabic speaker (see "Review").
+
 ## License
 
 Apache-2.0

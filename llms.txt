@@ -1,0 +1,22 @@
+# tafqeet-kotlin
+
+> Kotlin/JVM library that writes numbers and currency amounts in Arabic words (تفقيط) with grammatical agreement (gender, dual, 3-10 inverse agreement, oblique case). Built for invoice and receipt code that must print an amount in words in SAR, AED, QAR, KWD, BHD, OMR, JOD, EGP or USD, including 3-decimal currencies. No runtime dependencies, input is BigDecimal, String or Long. Status: early (0.1.0), API may change. Published on Maven Central as io.github.abdalrahmanalqaroot:tafqeet-kotlin. License: Apache-2.0.
+
+## Docs
+
+- [README](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md): overview, features and status
+- [Installation](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#installation): Gradle and Maven coordinates
+- [Usage](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#usage): Tafqeet.convert, ArabicNumbers.spell, TafqeetOptions
+- [Rounding](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#rounding): rounding rule, zero and negative amounts, range limit
+- [Currency table](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#currency-table): main and sub units per currency
+- [Grammar rules implemented](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#grammar-rules-implemented): counted-noun agreement rules
+- [Tafqeet.kt](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/src/main/kotlin/io/github/abdalrahmanalqaroot/tafqeet/Tafqeet.kt): main entry point
+- [Currency.kt](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/src/main/kotlin/io/github/abdalrahmanalqaroot/tafqeet/Currency.kt): currency definitions
+
+## Optional
+
+- [Review](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#review): sample outputs and the conventions chosen
+- [Cross-check against tafqit](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#cross-check-against-tafqit): comparison with the tafqit JavaScript library, with caveats
+- [ArabicNumbers.kt](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/src/main/kotlin/io/github/abdalrahmanalqaroot/tafqeet/ArabicNumbers.kt): number spelling
+- [Build](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/README.md#build): JDK 21 toolchain, Gradle wrapper
+- [LICENSE](https://github.com/AbdAlrahmanAlQaroot/tafqeet-kotlin/blob/main/LICENSE): Apache-2.0
